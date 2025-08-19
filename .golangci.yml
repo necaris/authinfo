@@ -1,0 +1,125 @@
+run:
+  timeout: 5m
+  modules-download-mode: readonly
+
+output:
+  format: colored-line-number
+  print-issued-lines: true
+  print-linter-name: true
+
+linters-settings:
+  errcheck:
+    check-type-assertions: true
+    check-blank: true
+
+  gocyclo:
+    min-complexity: 15
+
+  govet:
+    enable-all: true
+    disable:
+      - shadow
+
+  misspell:
+    locale: US
+
+  unparam:
+    check-exported: true
+
+  unused:
+    check-exported: false
+
+  gocritic:
+    enabled-tags:
+      - diagnostic
+      - style
+      - performance
+      - experimental
+    disabled-checks:
+      - dupImport
+      - ifElseChain
+      - octalLiteral
+      - whyNoLint
+      - wrapperFunc
+
+linters:
+  enable:
+    - bodyclose
+    - deadcode
+    - depguard
+    - dogsled
+    - errcheck
+    - exhaustive
+    - exportloopref
+    - gochecknoinits
+    - goconst
+    - gocritic
+    - gocyclo
+    - gofmt
+    - goimports
+    - gomnd
+    - goprintffuncname
+    - gosec
+    - gosimple
+    - govet
+    - ineffassign
+    - misspell
+    - nakedret
+    - noctx
+    - nolintlint
+    - rowserrcheck
+    - staticcheck
+    - structcheck
+    - stylecheck
+    - typecheck
+    - unconvert
+    - unparam
+    - unused
+    - varcheck
+    - whitespace
+
+  disable:
+    - asciicheck
+    - funlen
+    - gochecknoglobals
+    - gocognit
+    - godot
+    - godox
+    - goerr113
+    - golint
+    - gomnd
+    - interfacer
+    - lll
+    - maligned
+    - nestif
+    - prealloc
+    - testpackage
+    - wsl
+
+issues:
+  exclude-rules:
+    # Exclude some linters from running on tests files.
+    - path: _test\.go
+      linters:
+        - gocyclo
+        - errcheck
+        - dupl
+        - gosec
+        - goconst
+
+    # Exclude known linters from partially hard-to-fix issues
+    - linters:
+        - typecheck
+      text: "declared but not used"
+
+    - linters:
+        - gosec
+      text: "G204" # Subprocess launched with variable
+
+    - linters:
+        - stylecheck
+      text: "ST1000" # Package comment
+
+  exclude-use-default: false
+  max-issues-per-linter: 0
+  max-same-issues: 0
